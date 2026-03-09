@@ -21,6 +21,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Generate GitHub App token for openapi access
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.SEMVER_APP_ID }}
+          private-key: ${{ secrets.SEMVER_APP_PRIVATE_KEY }}
+          owner: kognitos
+          repositories: openapi
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -34,7 +43,7 @@ jobs:
         run: |
           mkdir -p .openapi
           curl -fsSL \
-            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Authorization: token ${{ steps.app-token.outputs.token }}" \
             -H "Accept: application/vnd.github.v3.raw" \
             "https://api.github.com/repos/kognitos/openapi/contents/latest/openapi.yaml" \
             -o .openapi/openapi.yaml
