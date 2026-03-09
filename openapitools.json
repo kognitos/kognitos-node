@@ -10,7 +10,7 @@
         "output": "src/generated",
         "additionalProperties": {
           "supportsES6": true,
-          "npmName": "@kognitos/sdk",
+          "npmName": "kognitos-js",
           "npmVersion": "0.0.0",
           "typescriptThreePlus": true
         }

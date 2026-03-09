@@ -41,7 +41,7 @@ jobs:
             -i .openapi/openapi.yaml \
             -g typescript-fetch \
             -o src/generated \
-            --additional-properties=supportsES6=true,npmName=@kognitos/sdk,npmVersion=0.0.0,typescriptThreePlus=true
+            --additional-properties=supportsES6=true,npmName=kognitos-js,npmVersion=0.0.0,typescriptThreePlus=true
 
       - name: Install and build
         run: |

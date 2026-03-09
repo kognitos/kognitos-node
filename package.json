@@ -1,5 +1,5 @@
 {
-  "name": "@kognitos/sdk",
+  "name": "kognitos-js",
   "version": "0.0.0",
   "description": "Kognitos JavaScript SDK (generated from OpenAPI specs)",
   "main": "dist/index.js",
