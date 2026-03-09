@@ -1,0 +1,17 @@
+name: NPM Token Check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check npm token
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
+          echo "=== whoami ==="
+          npm whoami 2>&1 || echo "whoami failed"
+          echo "=== publish dry run ==="
+          mkdir -p /tmp/test-pkg && cd /tmp/test-pkg
+          echo '{"name":"kognitos-npm-check-delete-me","version":"0.0.1"}' > package.json
+          npm publish --dry-run 2>&1 || echo "dry run failed"
