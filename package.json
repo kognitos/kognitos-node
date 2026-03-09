@@ -1,22 +1,63 @@
 {
-  "name": "kognitos-js",
-  "version": "0.0.0",
-  "description": "Kognitos JavaScript SDK (generated from OpenAPI specs)",
+  "name": "kognitos",
+  "version": "0.1.0",
+  "description": "Kognitos JavaScript/TypeScript SDK",
+  "keywords": [
+    "kognitos",
+    "sdk",
+    "api",
+    "automation",
+    "typescript"
+  ],
+  "homepage": "https://github.com/kognitos/kognitos-node#readme",
+  "bugs": {
+    "url": "https://github.com/kognitos/kognitos-node/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "main": "dist/index.js",
+  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "tsc",
-    "lint": "echo 'TODO: add linter'",
-    "test": "echo 'TODO: add tests'",
-    "generate": "openapi-generator-cli generate"
+    "build": "tsup",
+    "check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --check 'src/**/*.ts'",
+    "format:fix": "prettier --write 'src/**/*.ts'",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "generate": "node scripts/fetch-openapi.mjs && openapi-typescript .openapi/openapi.yaml -o src/generated/api.d.ts",
+    "prepublishOnly": "npm run check && npm run lint && npm test && npm run build"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/kognitos/kognitos-js.git"
+    "url": "https://github.com/kognitos/kognitos-node.git"
   },
   "license": "MIT",
   "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^8.57.0",
+    "openapi-typescript": "^7.6.1",
+    "prettier": "^3.4.0",
+    "tsup": "^8.4.0",
     "typescript": "^5.7.0",
-    "@openapitools/openapi-generator-cli": "^2.16.0"
+    "vitest": "^3.0.0"
   }
 }

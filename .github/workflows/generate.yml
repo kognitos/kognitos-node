@@ -1,4 +1,4 @@
-name: Generate SDK
+name: Generate Types
 
 on:
   repository_dispatch:
@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   generate:
-    name: Generate from OpenAPI spec
+    name: Regenerate types from OpenAPI spec
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,49 +30,37 @@ jobs:
           owner: kognitos
           repositories: openapi
 
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Fetch latest OpenAPI spec
-        run: |
-          mkdir -p .openapi
-          curl -fsSL \
-            -H "Authorization: token ${{ steps.app-token.outputs.token }}" \
-            -H "Accept: application/vnd.github.v3.raw" \
-            "https://api.github.com/repos/kognitos/openapi/contents/latest/openapi.yaml" \
-            -o .openapi/openapi.yaml
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Install openapi-generator-cli
-        run: npm install -g @openapitools/openapi-generator-cli
+      - name: Fetch and generate types
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: npm run generate
 
-      - name: Generate TypeScript client
+      - name: Verify build
         run: |
-          openapi-generator-cli generate \
-            -i .openapi/openapi.yaml \
-            -g typescript-fetch \
-            -o src/generated \
-            --additional-properties=supportsES6=true,npmName=kognitos-js,npmVersion=0.0.0,typescriptThreePlus=true
-
-      - name: Install and build
-        run: |
-          npm install
+          npm run check
           npm run build
 
-      - name: Create PR with generated code
+      - name: Run tests
+        run: npm test
+
+      - name: Create PR with generated types
+        env:
+          VERSION_LABEL: ${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'latest' }}
         uses: peter-evans/create-pull-request@v6
         with:
-          title: "feat: update SDK from OpenAPI ${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'latest' }}"
+          title: "feat: update types from OpenAPI ${{ env.VERSION_LABEL }}"
           body: |
-            Automated SDK generation from OpenAPI spec.
+            Automated type generation from OpenAPI spec using `openapi-typescript`.
 
-            OpenAPI version: `${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'manual trigger' }}`
+            OpenAPI version: `${{ env.VERSION_LABEL }}`
             Source: https://github.com/kognitos/openapi/tree/main/latest/openapi.yaml
           branch: generated/openapi-update
-          commit-message: "feat: regenerate SDK from OpenAPI ${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'latest' }}"
+          commit-message: "feat: regenerate types from OpenAPI ${{ env.VERSION_LABEL }}"
           delete-branch: true

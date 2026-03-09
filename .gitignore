@@ -1,0 +1,28 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Generated (fetched on demand from kognitos/openapi)
+.openapi/
+src/generated/
+
+# Test coverage
+coverage/
+
+# OS
+Thumbs.db
