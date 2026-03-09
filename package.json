@@ -1,0 +1,22 @@
+{
+  "name": "@kognitos/sdk",
+  "version": "0.0.0",
+  "description": "Kognitos JavaScript SDK (generated from OpenAPI specs)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "lint": "echo 'TODO: add linter'",
+    "test": "echo 'TODO: add tests'",
+    "generate": "openapi-generator-cli generate"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kognitos/kognitos-js.git"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@openapitools/openapi-generator-cli": "^2.16.0"
+  }
+}
