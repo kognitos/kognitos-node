@@ -1,6 +1,8 @@
 name: Generate SDK
 
 on:
+  repository_dispatch:
+    types: [openapi-updated]
   workflow_dispatch:
     inputs:
       openapi_version:
@@ -56,12 +58,12 @@ jobs:
       - name: Create PR with generated code
         uses: peter-evans/create-pull-request@v6
         with:
-          title: "feat: update SDK from OpenAPI ${{ inputs.openapi_version || 'latest' }}"
+          title: "feat: update SDK from OpenAPI ${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'latest' }}"
           body: |
             Automated SDK generation from OpenAPI spec.
 
-            OpenAPI version: `${{ inputs.openapi_version || 'manual trigger' }}`
+            OpenAPI version: `${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'manual trigger' }}`
             Source: https://github.com/kognitos/openapi/tree/main/latest/openapi.yaml
           branch: generated/openapi-update
-          commit-message: "feat: regenerate SDK from OpenAPI ${{ inputs.openapi_version || 'latest' }}"
+          commit-message: "feat: regenerate SDK from OpenAPI ${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'latest' }}"
           delete-branch: true
