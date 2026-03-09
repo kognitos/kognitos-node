@@ -1,0 +1,62 @@
+name: Generate SDK
+
+on:
+  workflow_dispatch:
+    inputs:
+      openapi_version:
+        description: "OpenAPI spec version that triggered this build"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    name: Generate from OpenAPI spec
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch latest OpenAPI spec
+        run: |
+          mkdir -p .openapi
+          curl -fsSL \
+            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3.raw" \
+            "https://api.github.com/repos/kognitos/openapi/contents/latest/openapi.yaml" \
+            -o .openapi/openapi.yaml
+
+      - name: Install openapi-generator-cli
+        run: npm install -g @openapitools/openapi-generator-cli
+
+      - name: Generate TypeScript client
+        run: |
+          openapi-generator-cli generate \
+            -i .openapi/openapi.yaml \
+            -g typescript-fetch \
+            -o src/generated \
+            --additional-properties=supportsES6=true,npmName=kognitos-js,npmVersion=0.0.0,typescriptThreePlus=true
+
+      - name: Install and build
+        run: |
+          npm install
+          npm run build
+
+      - name: Create PR with generated code
+        uses: peter-evans/create-pull-request@v6
+        with:
+          title: "feat: update SDK from OpenAPI ${{ inputs.openapi_version || 'latest' }}"
+          body: |
+            Automated SDK generation from OpenAPI spec.
+
+            OpenAPI version: `${{ inputs.openapi_version || 'manual trigger' }}`
+            Source: https://github.com/kognitos/openapi/tree/main/latest/openapi.yaml
+          branch: generated/openapi-update
+          commit-message: "feat: regenerate SDK from OpenAPI ${{ inputs.openapi_version || 'latest' }}"
+          delete-branch: true

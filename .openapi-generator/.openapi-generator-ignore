@@ -1,0 +1,5 @@
+# Files that openapi-generator should never overwrite
+README.md
+package.json
+tsconfig.json
+.github/**
