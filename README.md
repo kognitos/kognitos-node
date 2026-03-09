@@ -1,17 +1,17 @@
-# @kognitos/sdk
+# kognitos-js
 
 Kognitos JavaScript/TypeScript SDK, generated from the [OpenAPI spec](https://github.com/kognitos/openapi).
 
 ## Installation
 
 ```bash
-npm install @kognitos/sdk
+npm install kognitos-js
 ```
 
 ## Usage
 
 ```typescript
-import { Configuration, OrganizationsApi } from '@kognitos/sdk';
+import { Configuration, OrganizationsApi } from 'kognitos-js';
 
 const config = new Configuration({
   basePath: 'https://app.kognitos.com',
