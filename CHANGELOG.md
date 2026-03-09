@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/kognitos/kognitos-node/compare/v1.0.0...v1.0.1) (2026-03-09)
+
+
+### Bug Fixes
+
+* scope npm package to @kognitos/kognitos-node ([#9](https://github.com/kognitos/kognitos-node/issues/9)) ([bb66766](https://github.com/kognitos/kognitos-node/commit/bb66766cbae389686199bd7c66a4d39ab13012a4))
+
 # 1.0.0 (2026-03-09)
 
 
