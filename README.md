@@ -1,6 +1,6 @@
 # kognitos
 
-[![CI](https://github.com/kognitos/kognitos/actions/workflows/ci.yml/badge.svg)](https://github.com/kognitos/kognitos/actions/workflows/ci.yml)
+[![CI](https://github.com/kognitos/kognitos-node/actions/workflows/ci.yml/badge.svg)](https://github.com/kognitos/kognitos-node/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/kognitos.svg)](https://www.npmjs.com/package/kognitos)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 

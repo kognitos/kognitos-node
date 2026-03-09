@@ -9,9 +9,9 @@
     "automation",
     "typescript"
   ],
-  "homepage": "https://github.com/kognitos/kognitos-js#readme",
+  "homepage": "https://github.com/kognitos/kognitos-node#readme",
   "bugs": {
-    "url": "https://github.com/kognitos/kognitos-js/issues"
+    "url": "https://github.com/kognitos/kognitos-node/issues"
   },
   "engines": {
     "node": ">=18"
@@ -42,12 +42,12 @@
     "format:fix": "prettier --write 'src/**/*.ts'",
     "test": "vitest run",
     "test:watch": "vitest",
-    "generate": "openapi-typescript .openapi/openapi.yaml -o src/generated/api.d.ts",
+    "generate": "node scripts/fetch-openapi.mjs && openapi-typescript .openapi/openapi.yaml -o src/generated/api.d.ts",
     "prepublishOnly": "npm run check && npm run lint && npm test && npm run build"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/kognitos/kognitos-js.git"
+    "url": "https://github.com/kognitos/kognitos-node.git"
   },
   "license": "MIT",
   "devDependencies": {

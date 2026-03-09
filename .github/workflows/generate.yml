@@ -37,16 +37,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch latest OpenAPI spec
-        run: |
-          mkdir -p .openapi
-          curl -fsSL \
-            -H "Authorization: token ${{ steps.app-token.outputs.token }}" \
-            -H "Accept: application/vnd.github.v3.raw" \
-            "https://api.github.com/repos/kognitos/openapi/contents/latest/openapi.yaml" \
-            -o .openapi/openapi.yaml
-
-      - name: Generate TypeScript types
+      - name: Fetch and generate types
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         run: npm run generate
 
       - name: Verify build
@@ -58,14 +51,16 @@ jobs:
         run: npm test
 
       - name: Create PR with generated types
+        env:
+          VERSION_LABEL: ${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'latest' }}
         uses: peter-evans/create-pull-request@v6
         with:
-          title: "feat: update types from OpenAPI ${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'latest' }}"
+          title: "feat: update types from OpenAPI ${{ env.VERSION_LABEL }}"
           body: |
             Automated type generation from OpenAPI spec using `openapi-typescript`.
 
-            OpenAPI version: `${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'manual trigger' }}`
+            OpenAPI version: `${{ env.VERSION_LABEL }}`
             Source: https://github.com/kognitos/openapi/tree/main/latest/openapi.yaml
           branch: generated/openapi-update
-          commit-message: "feat: regenerate types from OpenAPI ${{ github.event.client_payload.openapi_version || inputs.openapi_version || 'latest' }}"
+          commit-message: "feat: regenerate types from OpenAPI ${{ env.VERSION_LABEL }}"
           delete-branch: true

@@ -17,6 +17,10 @@ npm-debug.log*
 *.swp
 *.swo
 
+# Generated (fetched on demand from kognitos/openapi)
+.openapi/
+src/generated/
+
 # Test coverage
 coverage/
 
