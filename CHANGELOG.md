@@ -1,3 +1,10 @@
+## [1.0.2](https://github.com/kognitos/kognitos-node/compare/v1.0.1...v1.0.2) (2026-03-10)
+
+
+### Bug Fixes
+
+* update README and LICENSE for @kognitos/node ([#12](https://github.com/kognitos/kognitos-node/issues/12)) ([cd1b46d](https://github.com/kognitos/kognitos-node/commit/cd1b46d7da5596edd33cc9bcea2205dbee263011))
+
 ## [1.0.1](https://github.com/kognitos/kognitos-node/compare/v1.0.0...v1.0.1) (2026-03-09)
 
 
