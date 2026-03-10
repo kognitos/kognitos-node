@@ -1,6 +1,9 @@
 {
-  "name": "kognitos",
-  "version": "0.1.0",
+  "name": "@kognitos/node",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "0.1.1",
   "description": "Kognitos JavaScript/TypeScript SDK",
   "keywords": [
     "kognitos",

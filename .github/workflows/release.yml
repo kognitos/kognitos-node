@@ -33,9 +33,10 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm run generate
+      - name: Fetch and generate types
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: npm run generate
 
       - name: Semantic Release
         uses: cycjimmy/semantic-release-action@v4
