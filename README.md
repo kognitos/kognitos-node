@@ -1,7 +1,7 @@
 # kognitos
 
 [![CI](https://github.com/kognitos/kognitos-node/actions/workflows/ci.yml/badge.svg)](https://github.com/kognitos/kognitos-node/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/kognitos.svg)](https://www.npmjs.com/package/kognitos)
+[![npm version](https://img.shields.io/npm/v/@kognitos/node.svg)](https://www.npmjs.com/package/@kognitos/node)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 TypeScript SDK for the [Kognitos](https://kognitos.com) API.
@@ -17,13 +17,13 @@ TypeScript SDK for the [Kognitos](https://kognitos.com) API.
 ## Installation
 
 ```bash
-npm install kognitos
+npm install @kognitos/node
 ```
 
 ## Quick start
 
 ```typescript
-import Kognitos from 'kognitos';
+import Kognitos from '@kognitos/node';
 
 const client = new Kognitos({
   token: 'pat_...',
@@ -52,7 +52,7 @@ const { data: automations, nextPageToken } = await client.automations.list({
 All list endpoints return `{ data, nextPageToken, totalSize }`. Use the built-in async iterator to auto-paginate:
 
 ```typescript
-import { autoPaginate } from 'kognitos';
+import { autoPaginate } from '@kognitos/node';
 
 const page = await client.automations.list({
   organizationId: 'org-123',
@@ -73,7 +73,7 @@ for await (const automation of autoPaginate(page, (token) =>
 Or collect everything at once:
 
 ```typescript
-import { collectAll } from 'kognitos';
+import { collectAll } from '@kognitos/node';
 
 const all = await collectAll(page, (token) =>
   client.automations.list({
@@ -127,7 +127,7 @@ import {
   RateLimitError,
   ConnectionError,
   TimeoutError,
-} from 'kognitos';
+} from '@kognitos/node';
 
 try {
   await client.automations.get({ ... });
