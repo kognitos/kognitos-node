@@ -11,15 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate GitHub App token for openapi access
-        id: app-token
-        uses: actions/create-github-app-token@v1
-        with:
-          app-id: ${{ secrets.SEMVER_APP_ID }}
-          private-key: ${{ secrets.SEMVER_APP_PRIVATE_KEY }}
-          owner: kognitos
-          repositories: openapi
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -28,7 +19,7 @@ jobs:
       - run: npm ci
       - run: npm run generate
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ github.token }} # openapi is public; no app token on PRs
       - run: npm run lint
       - run: npm run build
       - run: npm test
