@@ -11,6 +11,7 @@ permissions:
 jobs:
   release:
     name: Semantic Version Release
+    environment: release
     runs-on: ubuntu-latest
     steps:
       - name: Generate GitHub App token
